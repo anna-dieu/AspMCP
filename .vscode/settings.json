@@ -1,0 +1,4 @@
+{
+    "appService.defaultWebAppToDeploy": "/subscriptions/fe573aee-c285-46b3-a3ab-ce2f7a8575fd/resourceGroups/rg-aspmcp/providers/Microsoft.Web/sites/servermcp-nana-2025",
+    "appService.deploySubpath": "ServerMCP"
+}

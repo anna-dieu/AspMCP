@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServerMCP - Running</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 600px;
+            margin: 2rem;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .status {
+            font-size: 1.2rem;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: rgba(46, 204, 113, 0.2);
+            border-radius: 10px;
+            border: 1px solid rgba(46, 204, 113, 0.5);
+        }
+        .endpoint {
+            font-size: 1.1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: rgba(52, 152, 219, 0.2);
+            border-radius: 10px;
+            border: 1px solid rgba(52, 152, 219, 0.5);
+        }
+        .endpoint code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+        .info {
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        .timestamp {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🚀</div>
+        <h1>ServerMCP is Running!</h1>
+        
+        <div class="status">
+            ✅ MCP Server is successfully deployed and operational
+        </div>
+        
+        <div class="endpoint">
+            <strong>MCP Endpoint:</strong><br>
+            <code>/sse</code>
+        </div>
+        
+        <div class="info">
+            <p><strong>What is this?</strong></p>
+            <p>This is a Model Context Protocol (MCP) server that provides beverage information tools.</p>
+            
+            <p><strong>Available Tools:</strong></p>
+            <ul style="text-align: left; display: inline-block;">
+                <li>Beverage search and filtering</li>
+                <li>Calorie and nutrition information</li>
+                <li>Caffeine content lookup</li>
+                <li>Database operations</li>
+            </ul>
+        </div>
+        
+        <div class="endpoint">
+            <strong>Health Check:</strong><br>
+            Server is responding to HTTP requests
+        </div>
+        
+        <div class="timestamp">
+            Page loaded: <span id="timestamp"></span>
+        </div>
+    </div>
+
+    <script>
+        // Display current timestamp
+        document.getElementById('timestamp').textContent = new Date().toLocaleString();
+        
+        // Optional: Add a simple health check ping
+        fetch('/sse')
+            .then(response => {
+                if (response.ok) {
+                    console.log('MCP endpoint is accessible');
+                } else {
+                    console.log('MCP endpoint returned:', response.status);
+                }
+            })
+            .catch(error => {
+                console.log('MCP endpoint test failed:', error);
+            });
+    </script>
+</body>
+</html>

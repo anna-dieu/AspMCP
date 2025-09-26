@@ -1,0 +1,115 @@
+@page
+@model ClientRazorMCP.Pages.ChatModel
+@{
+    ViewData["Title"] = "Chat with MCP Beverages";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-10 mx-auto">
+            <h1 class="mb-4">🍹 Chat with Beverage Assistant</h1>
+            <p class="lead">Ask me about beverages! I can help you find drinks, check calories, caffeine content, and more.</p>
+            
+            <!-- Sample Questions -->
+            <div class="alert alert-info mb-4">
+                <h6><strong>Try asking:</strong></h6>
+                <ul class="mb-0">
+                    <li>"Show me all coffee drinks"</li>
+                    <li>"What beverages have less than 50 calories?"</li>
+                    <li>"Find drinks with high caffeine content"</li>
+                    <li>"What tea options do you have?"</li>
+                </ul>
+            </div>
+
+            <!-- Chat Form -->
+            <form method="post" class="mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">💬 Your Message</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <textarea asp-for="Message" class="form-control" rows="3" 
+                                      placeholder="Type your question about beverages here..."
+                                      required></textarea>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                            <button type="submit" asp-page-handler="Clear" class="btn btn-outline-secondary">
+                                <i class="fas fa-trash"></i> Clear History
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Current Response -->
+            @if (!string.IsNullOrEmpty(Model.Response))
+            {
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">🤖 Latest Response</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-light border-0">
+                            @Html.Raw(Model.Response.Replace("\n", "<br/>"))
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Chat History -->
+            @if (Model.ChatMessages.Any())
+            {
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">💭 Chat History</h5>
+                    </div>
+                    <div class="card-body" style="max-height: 500px; overflow-y: auto;">
+                        @foreach (var entry in Model.ChatMessages)
+                        {
+                            <div class="mb-3">
+                                @if (entry.StartsWith("User:"))
+                                {
+                                    <div class="d-flex justify-content-end">
+                                        <div class="alert alert-primary py-2 px-3 mb-1" style="max-width: 80%;">
+                                            <strong>@entry.Substring(6)</strong>
+                                        </div>
+                                    </div>
+                                }
+                                else if (entry.StartsWith("Assistant:"))
+                                {
+                                    <div class="d-flex justify-content-start">
+                                        <div class="alert alert-success py-2 px-3 mb-1" style="max-width: 80%;">
+                                            @Html.Raw(entry.Substring(11).Replace("\n", "<br/>"))
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-scroll to bottom of chat history
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatHistory = document.querySelector('.card-body[style*="overflow-y: auto"]');
+            if (chatHistory) {
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+            }
+        });
+        
+        // Auto-focus message input
+        const messageInput = document.querySelector('textarea[name="Message"]');
+        if (messageInput && !messageInput.value) {
+            messageInput.focus();
+        }
+    </script>
+}

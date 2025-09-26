@@ -1,0 +1,54 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "MCP Beverage Assistant";
+}
+
+<div class="text-center">
+    <h1 class="display-4">🍹 Welcome to MCP Beverage Assistant</h1>
+    <p class="lead">Your AI-powered beverage information assistant</p>
+    
+    <div class="row mt-5">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Get Started</h5>
+                    <p class="card-text">
+                        Chat with our AI assistant to discover beverages, check nutritional information, 
+                        and find your perfect drink!
+                    </p>
+                    <a class="btn btn-primary btn-lg" asp-page="/Chat">
+                        Start Chatting 💬
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">🔍 Discover Drinks</h5>
+                    <p class="card-text">Browse and search through our extensive beverage database.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">📊 Nutritional Info</h5>
+                    <p class="card-text">Get detailed information about calories, caffeine, and more.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">🤖 AI-Powered</h5>
+                    <p class="card-text">Smart recommendations based on your preferences.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
